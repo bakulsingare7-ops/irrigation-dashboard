@@ -1,1 +1,75 @@
-dashboard html file
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irrigation Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">Smart Irrigation Control</div>
+        <h1>Live farm monitoring</h1>
+        <p>Track humidity, temperature, moisture, and pump activity from your ESP8266-based irrigation system in real time.</p>
+      </div>
+      <div id="status-pill" class="badge">Connecting…</div>
+    </section>
+
+    <section class="grid">
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="label">Humidity</div>
+          <div class="value" id="humidity">--</div>
+          <div class="hint">Relative humidity</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Temperature</div>
+          <div class="value" id="temperature">--</div>
+          <div class="hint">°C</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Moisture</div>
+          <div class="value" id="moisture">--</div>
+          <div class="hint">Soil moisture level</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">Pump</div>
+          <div class="value" id="pumpState">--</div>
+          <div class="hint">Manual/auto control</div>
+        </div>
+      </div>
+
+      <div class="card controls">
+        <h3>Control panel</h3>
+        <p class="small">Switch the irrigation pump manually or set the device to automatic mode.</p>
+        <label class="small" for="modeSelect">Mode</label>
+        <select id="modeSelect">
+          <option value="auto">Auto</option>
+          <option value="manual">Manual</option>
+        </select>
+        <div class="control-row">
+          <button class="primary" id="pumpBtn">Turn pump ON</button>
+          <button class="secondary" id="refreshBtn">Refresh</button>
+        </div>
+        <p class="small" id="lastSeen">Last seen: --</p>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Sensor trend</h3>
+        <canvas id="sensorChart" height="180"></canvas>
+      </div>
+
+      <div class="card timeline-card">
+        <h3>Recent activity</h3>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+</body>
+</html>
+
